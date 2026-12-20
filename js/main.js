@@ -297,12 +297,15 @@
 
   /* ---------- Кнопка «Наверх» ---------- */
   const toTop = $('#to-top');
+  const mobileBanner = matchMedia('(max-width: 760px)');
   function updateToTop() {
-    const show = scrollY > innerHeight * 0.5;
+    const show = scrollY > innerHeight * 0.5 &&
+      (!mobileBanner.matches || $('#about').getBoundingClientRect().top < innerHeight * 0.5);
     toTop.classList.toggle('show', show);
     toTop.tabIndex = show ? 0 : -1;
   }
   addEventListener('scroll', updateToTop, { passive: true });
+  addEventListener('resize', updateToTop);
   updateToTop();
 
   /* ---------- Плашка cookie ---------- */
