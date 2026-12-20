@@ -473,7 +473,10 @@
     const rows = [['Задача', p.task], ['Решение', p.solution], ['Вклад', p.contribution], ['Результат', p.result]];
     $('#case-body').replaceChildren(...rows.flatMap(([k, v]) => [node('dt', k), node('dd', v)]));
     $('#case-links').replaceChildren(...p.links.map(([label, url]) => {
-      const link = node('a', label + ' ↗', 'btn-outline');
+      const link = node('a', label, 'btn-outline');
+      const arrow = node('i', null, 'ar');
+      arrow.setAttribute('aria-hidden', 'true');
+      link.append(arrow);
       link.href = url;
       link.target = '_blank';
       link.rel = 'noopener';
