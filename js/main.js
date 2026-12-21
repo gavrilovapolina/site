@@ -297,7 +297,7 @@
 
   /* ---------- Кнопка «Наверх» ---------- */
   const toTop = $('#to-top');
-  const mobileBanner = matchMedia('(max-width: 760px)');
+  const mobileBanner = matchMedia('(max-width: 760px), (max-width: 1023px) and (orientation: portrait)');
   function updateToTop() {
     const show = scrollY > innerHeight * 0.5 &&
       (!mobileBanner.matches || $('#about').getBoundingClientRect().top < innerHeight * 0.5);

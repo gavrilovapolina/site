@@ -760,8 +760,8 @@ body:has(.panel:hover) .cursor { --size: 28px; }
   .menu-inner a, .menu-inner a:first-child { padding: 14px 24px; font-size: var(--fs-md); }
 }
 
-/* ---------- Мобильная версия ---------- */
-@media (max-width: 760px) {
+/* ---------- Баннер на телефонах и вертикальных планшетах ---------- */
+@media (max-width: 760px), (max-width: 1023px) and (orientation: portrait) {
   .hero {
     /* Портрет остаётся неподвижным, когда сворачивается панель браузера. */
     height: 100vh;
@@ -772,13 +772,27 @@ body:has(.panel:hover) .cursor { --size: 28px; }
   }
   .hero h1, .name-negative { bottom: var(--hero-bottom); }
   .hero-details {
-    inset: auto var(--gutter) calc(var(--hero-bottom) + var(--name-fs, 9vw) + clamp(18px, 4svh, 40px));
+    inset: auto var(--gutter) calc(var(--hero-bottom) + var(--name-fs, 9vw) + var(--hero-gap, var(--gap-l)));
     grid-template-columns: 1fr;
     justify-items: start;
     gap: clamp(14px, 2.5svh, 24px);
   }
   .hero-details > div { text-shadow: 0 1px 6px #101624; }
-  .hero-details p { margin-top: 8px; font-size: clamp(15px, 4.2vw, 18px); }
+  .hero-details p { margin-top: 8px; }
+}
+@media (min-width: 761px) and (max-width: 1023px) and (orientation: portrait) {
+  .header.at-top ~ .cookie {
+    left: auto;
+    right: calc(var(--gutter) + var(--gap));
+    bottom: calc(2 * var(--gap-l) + 9vw);
+    width: 366px;
+  }
+}
+
+/* ---------- Мобильная версия ---------- */
+@media (max-width: 760px) {
+  .hero { --hero-gap: clamp(18px, 4svh, 40px); }
+  .hero-details p { font-size: clamp(15px, 4.2vw, 18px); }
   .hero-details .cta { padding: 12px 18px; font-size: var(--fs-sm); min-height: 44px; }
 
   .row { grid-template-columns: 1fr; row-gap: var(--gap); }
@@ -890,7 +904,8 @@ body:has(.case[open]) { overflow: hidden; }
 @media (min-width: 761px) and (max-height: 610px) {
   .hero-details .cta { margin-right: 30px; }
 }
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference),
+       (max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
   /* Сохраняем начало «Обо мне» на 360svh и перекрытие на всю высоту портрета. */
   .hero-track { height: calc(360svh + 100lvh); }
   #about { margin-top: -100lvh; }
