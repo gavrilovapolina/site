@@ -919,8 +919,8 @@ body:has(.case[open]) { overflow: hidden; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference),
        (max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
-  /* Сохраняем начало «Обо мне» на 360svh и перекрытие на всю высоту портрета. */
-  .hero-track { height: calc(360svh + 100lvh); }
+  /* Последние 35% высоты баннера оставляем под готовый кадр. */
+  .hero-track { --frame-hold: .35; height: calc(360svh + 100lvh + var(--frame-hold) * 100lvh); }
   #about { margin-top: -100lvh; }
 }
 @media (prefers-reduced-motion: reduce) {

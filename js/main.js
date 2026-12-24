@@ -25,7 +25,8 @@
   function updateFrames() {
     pending = false;
     // отрицательный отступ «Обо мне» — участок, где шторка накрывает баннер; кадры заканчиваются до него
-    const total = track.offsetHeight - hero.offsetHeight + (parseFloat(getComputedStyle($('#about')).marginTop) || 0);
+    const hold = Number(getComputedStyle(track).getPropertyValue('--frame-hold'));
+    const total = track.offsetHeight - hero.offsetHeight * (1 + hold) + (parseFloat(getComputedStyle($('#about')).marginTop) || 0);
     const box = track.getBoundingClientRect();
     // без закрепления (reduced motion) шапка светлеет, когда баннер ушёл наполовину
     const raw = total > 0 ? -box.top / total : -box.top / (box.height / 2);
