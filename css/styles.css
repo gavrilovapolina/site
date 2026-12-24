@@ -422,7 +422,7 @@ body::after, .loader::after {
   .panel.on::after { opacity: .22; }
   .panel-name { transition: none; }
   .panel-extra, .panel.on .panel-extra { transition: none; }
-  .panel-info { padding: 40px 0 var(--gap); }
+  .panel-info { padding: 40px 0 28px; }
   .panel.on .panel-name { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .panel, .panel-name, .panel-extra, .panel.on .panel-extra { transition: none; } }
