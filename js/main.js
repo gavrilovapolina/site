@@ -542,7 +542,9 @@
     more.addEventListener('click', () => openCase(i));
 
     const extra = node('div', null, 'panel-extra');
-    extra.append(node('p', p.desc, 'panel-desc'), node('p', p.year + ' · ' + p.cap, 'panel-cap'));
+    const details = node('div');
+    details.append(node('p', p.desc, 'panel-desc'), node('p', p.year + ' · ' + p.cap, 'panel-cap'));
+    extra.append(details);
     const info = node('div', null, 'panel-info');
     if (p.award) info.append(node('span', p.award, 'panel-award'));
     info.append(node('h3', p.name, 'panel-name'), extra, more);

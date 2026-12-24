@@ -401,7 +401,9 @@ body::after, .loader::after {
 .panel-name { font-size: var(--fs-lg); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; transition: font-size .5s; }
 .panel.on .panel-name { font-size: var(--fs-h2); }
 /* пока одна карточка раскрыта, в узких подписи прижимаются ближе к краю, чтобы помещаться */
-.proj-grid:has(.panel.on) .panel:not(.on):not(:first-child) .panel-info { left: var(--gap); }
+@media (min-width: 761px) {
+  .proj-grid:has(.panel.on) .panel:not(.on):not(:first-child) .panel-info { left: var(--gap); }
+}
 .panel-extra { width: min(420px, 100%); max-height: 0; overflow: hidden; opacity: 0; transition: opacity .25s, max-height .6s; }
 .panel.on .panel-extra { max-height: 200px; opacity: 1; transition: opacity .5s .25s, max-height .6s; }
 .panel-desc { margin-top: 12px; font-size: var(--fs-sm); line-height: 1.4; }
@@ -413,15 +415,29 @@ body::after, .loader::after {
 @media (max-width: 760px) {
   .projects { height: auto; min-height: 0; }
   .proj-grid { flex-direction: column; --cover-width: 100%; --cover-height: 480px; }
-  .panel { flex: none; height: 200px; transition: none; }
+  .panel {
+    --unfold: .42s cubic-bezier(.3, 0, .2, 1);
+    flex: none; height: 200px; transition: height var(--unfold);
+    -webkit-tap-highlight-color: transparent;
+  }
   .panel + .panel { border-left: 0; border-top: 1px solid rgb(255 250 245 / .18); }
   .panel.on { height: 480px; }
-  .shot-b { mask-image: none; -webkit-mask-image: none; transition: none; }
+  .shot-b { mask-image: none; -webkit-mask-image: none; transition: opacity .26s ease; }
   .shot-b.tophart-export { mask-image: linear-gradient(#000 80%, transparent); mask-composite: add; }
-  .panel::after { mix-blend-mode: normal; opacity: .32; }
+  .panel::after { mix-blend-mode: normal; opacity: .32; transition: opacity .3s ease; }
   .panel.on::after { opacity: .22; }
-  .panel-name { transition: none; }
-  .panel-extra, .panel.on .panel-extra { transition: none; }
+  .panel-name { transition: font-size var(--unfold); }
+  .panel .panel-extra, .panel.on .panel-extra {
+    display: grid; grid-template-rows: 0fr; max-height: none;
+    transition: grid-template-rows var(--unfold), opacity .16s ease;
+  }
+  .panel-extra > div { overflow: hidden; }
+  .proj-grid .panel.on .panel-extra { max-height: none; grid-template-rows: 1fr; transition-delay: 0s, .13s; }
+  .proj-grid .panel .panel-info::before {
+    top: -24px; background: linear-gradient(transparent, rgb(10 13 28 / .82) 23%, rgb(10 13 28 / .94));
+    opacity: .55; transition: opacity .3s ease;
+  }
+  .proj-grid .panel.on .panel-info::before { opacity: 1; }
   .panel-info { padding: 40px 0 28px; }
   .panel.on .panel-name { font-size: 32px; }
 }
