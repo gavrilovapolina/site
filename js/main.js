@@ -519,13 +519,14 @@
     art1.setAttribute('aria-hidden', 'true');
 
     const art2 = node('img', null, 'shot shot-b');
+    art2.classList.add(p.slug);
     art2.alt = '';
     art2.decoding = 'async';
     art2.fetchPriority = 'auto';
-    art2.width = 1200;
-    art2.height = 1500;
+    art2.width = p.slug === 'presentologi' ? 1920 : 1200;
+    art2.height = p.slug === 'presentologi' ? 1080 : 1500;
     art2.addEventListener('error', () => art2.remove(), {once: true});
-    art2.src = 'assets/projects/' + p.slug + '.webp';
+    art2.src = 'assets/projects/' + p.slug + '.webp' + (p.slug === 'presentologi' ? '?v=106' : '');
 
     const more = node('button', 'Подробнее ', 'panel-more');
     more.type = 'button';
