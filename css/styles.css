@@ -238,6 +238,9 @@ body::after, .loader::after {
 @media (max-height: 560px) { #about { height: auto; } #about > .about { position: static; } }
 #about { position: relative; z-index: 2; margin-top: -100svh; background: var(--paper); border-radius: var(--radius) var(--radius) 0 0; }
 .hero {
+  --hero-bottom: var(--gap-l);
+  --hero-role-size: max(16px, calc(var(--fs-h3) / 1.5));
+  --hero-role-gap: clamp(8px, 1vw, 16px);
   position: sticky;
   top: 0;
   height: 100svh;
@@ -269,7 +272,7 @@ body::after, .loader::after {
   position: absolute;
   left: var(--gutter);
   right: var(--gutter);
-  bottom: var(--gap-l);
+  bottom: calc(var(--hero-bottom) + var(--hero-role-size) * 1.25 + var(--hero-role-gap));
   margin: 0;
   font-size: var(--name-fs, 96px);
   line-height: 1;
@@ -291,9 +294,10 @@ body::after, .loader::after {
 }
 .hero-role {
   position: absolute;
-  inset: auto var(--gutter) calc(var(--hero-bottom, var(--gap-l)) + var(--name-fs, 96px) + var(--gap));
+  inset: auto var(--gutter) var(--hero-bottom);
   text-align: center;
-  font-size: max(16px, calc(var(--fs-h3) / 1.5));
+  font-size: var(--hero-role-size);
+  line-height: 1.25;
   font-weight: 500;
   letter-spacing: -.5px;
   text-transform: uppercase;
@@ -773,7 +777,6 @@ body:has(.panel:hover) .cursor { --size: 28px; }
     --hero-bottom: var(--gap-l);
     --hero-bottom: calc(100lvh - 100dvh + max(var(--gap-l), env(safe-area-inset-bottom, 0px)));
   }
-  .hero h1, .name-negative { bottom: var(--hero-bottom); }
 }
 @media (min-width: 761px) and (max-width: 1023px) and (orientation: portrait) {
   .header.at-top ~ .cookie {
