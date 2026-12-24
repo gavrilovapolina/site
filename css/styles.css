@@ -784,7 +784,8 @@ body:has(.panel:hover) .cursor { --size: 28px; }
     height: 100lvh;
     min-height: 0;
     --hero-bottom: var(--gap-l);
-    --hero-bottom: calc(100lvh - 100dvh + max(var(--gap-l), env(safe-area-inset-bottom, 0px)));
+    /* Привязываем подпись к высоте экрана с открытой адресной строкой. */
+    --hero-bottom: calc(100lvh - 100svh + max(var(--gap-l), env(safe-area-inset-bottom, 0px)));
   }
 }
 @media (min-width: 761px) and (max-width: 1023px) and (orientation: portrait) {
