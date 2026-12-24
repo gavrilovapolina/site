@@ -447,6 +447,7 @@
     {
       slug: 'tophart-export', year: 2025, links: [['Кейс на Behance', 'https://www.behance.net/gallery/230633303/eksport-i-import-metalla-Tophart-Export']],
       name: 'Tophart Export', role: 'Арт-директор',
+      cover: { width: 2400, height: 1600, version: 107 },
       desc: 'Фирменный стиль для компании, которая занимается экспортом и импортом металлов.',
       cap: 'Айдентика / брендбук',
       task: 'Обновить фирменный стиль Tophart Export, чтобы представить компанию партнёрам на Ближнем Востоке и в Азии как надёжного поставщика металлов.',
@@ -467,6 +468,7 @@
     {
       slug: 'presentologi', year: 2024, links: [['Кейс на Behance', 'https://www.behance.net/gallery/211863807/studija-razrabotki-prezentacij-Presentologi'], ['Сайт студии', 'https://presentologi.ru/']],
       name: 'Presentologi', role: 'Графический дизайнер',
+      cover: { width: 1920, height: 1080, version: 106 },
       desc: 'Фирменный стиль и сайт студии, которая создаёт презентации для продаж, выступлений и привлечения инвестиций.',
       cap: 'Айдентика / веб-дизайн',
       task: 'Обновить фирменный стиль студии бизнес-презентаций Presentologi и создать сайт, на котором потенциальные клиенты смогут познакомиться с услугами студии и оценить её работы.',
@@ -523,10 +525,11 @@
     art2.alt = '';
     art2.decoding = 'async';
     art2.fetchPriority = 'auto';
-    art2.width = p.slug === 'presentologi' ? 1920 : 1200;
-    art2.height = p.slug === 'presentologi' ? 1080 : 1500;
+    art2.width = p.cover?.width ?? 1200;
+    art2.height = p.cover?.height ?? 1500;
     art2.addEventListener('error', () => art2.remove(), {once: true});
-    art2.src = 'assets/projects/' + p.slug + '.webp' + (p.slug === 'presentologi' ? '?v=106' : '');
+    const coverVersion = p.cover?.version ? '?v=' + p.cover.version : '';
+    art2.src = 'assets/projects/' + p.slug + '.webp' + coverVersion;
 
     const more = node('button', 'Подробнее ', 'panel-more');
     more.type = 'button';

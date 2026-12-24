@@ -382,6 +382,11 @@ body::after, .loader::after {
   mask-image: repeating-linear-gradient(90deg, #000 0, #000 calc(var(--open) * var(--pitch)), transparent calc(var(--open) * var(--pitch)), transparent var(--pitch));
 }
 .shot-b.presentologi { object-fit: contain; object-position: center 26%; background: #cca3ff; }
+.shot-b.tophart-export {
+  height: calc(var(--cover-height) * .72);
+  mask-image: repeating-linear-gradient(90deg, #000 0, #000 calc(var(--open) * var(--pitch)), transparent calc(var(--open) * var(--pitch)), transparent var(--pitch)), linear-gradient(#000 80%, transparent);
+  mask-composite: intersect;
+}
 /* рёбра линз: остаются и в раскрытой панели */
 .panel::after { opacity: calc(.32 - .24 * var(--open, 0)); content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; background: linear-gradient(90deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, .34)) 0 0 / var(--pitch) 100%; }
 .panel + .panel { border-left: 1px solid rgb(255 250 245 / .18); }
