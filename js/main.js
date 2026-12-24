@@ -48,7 +48,7 @@
   front.addEventListener('load', scheduleUpdate);
   turn.addEventListener('load', scheduleUpdate);
 
-  /* ---------- Имя на всю ширину: целый размер шрифта, края по тексту ---------- */
+  /* ---------- Имя: две трети доступной ширины с поправкой на поля букв ---------- */
   const NAME = 'ПОЛИНА ГАВРИЛОВА';
   const ctx = document.createElement('canvas').getContext('2d');
   const nameSpan = $('.hero h1 span');
@@ -65,6 +65,7 @@
   function fitName() {
     const gutter = parseInt(getComputedStyle(root).getPropertyValue('--gutter'), 10);
     const width = hero.clientWidth - gutter * 2;
+    const nameWidth = Math.min(width, Math.max(width / 1.5, 235));
     const { lb, rb } = bearings(NAME[0], NAME[NAME.length - 1]);
     let size = 96;
     for (let i = 0; i < 3; i++) {
@@ -73,7 +74,7 @@
       const box = nameSpan.getBoundingClientRect().width;
       // видимая ширина = ширина блока − поля букв + хвост отрицательного трекинга (.04em)
       const ink = box - ((lb + rb) * size) / 100 + 0.04 * size;
-      size = Math.floor((size * width) / ink);
+      size = Math.floor((size * nameWidth) / ink);
     }
     hero.style.setProperty('--name-fs', size + 'px');
     hero.style.setProperty('--name-shift', -Math.round((lb * size) / 100) + 'px');
@@ -173,8 +174,9 @@
   (function keepWordsClean() {
     const section = $('#contacts-block'), words = $('#tg-big');
     function measure() {
-      section.style.setProperty('--cut-a', words.offsetTop + 'px');
-      section.style.setProperty('--cut-b', words.offsetTop + words.offsetHeight + 'px');
+      const wordTop = words.getBoundingClientRect().top - section.getBoundingClientRect().top;
+      section.style.setProperty('--cut-a', wordTop + 'px');
+      section.style.setProperty('--cut-b', wordTop + words.offsetHeight + 'px');
       section.style.setProperty('--cut-c', $('.contacts-bottom', section).offsetTop + 'px');
     }
     addEventListener('resize', measure);
@@ -188,18 +190,34 @@
     if (!lead) return;
     const words = lead.textContent.trim().split(/\s+/);
     lead.setAttribute('aria-label', words.join(' '));
-    lead.innerHTML = words.map(w => `<span class="pw" aria-hidden="true">${w}</span>`).join(' ');
+    lead.replaceChildren();
+    words.forEach((word, index) => {
+      if (index) lead.append(' ');
+      const group = document.createElement('span');
+      group.className = 'paint-word';
+      group.setAttribute('aria-hidden', 'true');
+      for (const char of word) {
+        const letter = document.createElement('span');
+        letter.className = 'pw';
+        letter.textContent = char;
+        group.append(letter);
+      }
+      lead.append(group);
+    });
     const spans = $$('.pw', lead);
     const track = $('#about');
     function paint() {
-      // пока раздел «стоит» (лишняя высота обёртки), слова загораются по очереди
+      // Пока раздел закреплён, буквы прокрашиваются постепенно.
       const box = track.getBoundingClientRect();
       const hold = track.offsetHeight - innerHeight;
       // без закрепления (низкое окно) красим по положению абзаца на экране
       const t = hold > 40 ? -box.top / (hold * 0.7) : (innerHeight * 0.9 - lead.getBoundingClientRect().top) / (innerHeight * 0.4);
       const p = motion.matches ? 1 : Math.max(0, Math.min(1, t));
-      const lit = Math.round(p * spans.length);
-      spans.forEach((s, i) => s.classList.toggle('on', i < lit));
+      const lit = p * (spans.length + 5);
+      spans.forEach((s, i) => {
+        const amount = Math.max(0, Math.min(1, (lit - i) / 6));
+        s.style.setProperty('--paint', (22 + amount * 78).toFixed(1) + '%');
+      });
     }
     addEventListener('scroll', paint, { passive: true });
     addEventListener('resize', paint);
@@ -491,27 +509,19 @@
     dlg.scrollTop = 0;
   }
 
-  // четыре панели на весь экран: наведённая раскрывается, остальные сужаются
+  // Первая панель открыта сразу. Остальные раскрываются по нажатию.
   const grid = $('#proj-grid');
-  // на каждой обложке своё число пучков, от 2 до 4, у соседних разное
-  const BUNDLES = [2, 3, 4].sort(() => Math.random() - .5);
-  BUNDLES.push(BUNDLES[Math.round(Math.random())]);
   const panels = PROJECTS.map((p, i) => {
     const art = node('article', null, 'panel');
 
-    // При раскрытии сквозь линзы проявляется обложка проекта.
+    // Спокойный фон сохраняет акцент на обложке открытого проекта.
     const art1 = node('div', null, 'shot shot-a');
     art1.setAttribute('aria-hidden', 'true');
-    const trails = node('div', null, 'trails');
-    trails.dataset.s = 'random';
-    trails.dataset.n = BUNDLES[i];
-    drawTrails(trails);
-    art1.append(trails);
 
     const art2 = node('img', null, 'shot shot-b');
     art2.alt = '';
     art2.decoding = 'async';
-    art2.fetchPriority = 'low';
+    art2.fetchPriority = 'auto';
     art2.width = 1200;
     art2.height = 1500;
     art2.addEventListener('error', () => art2.remove(), {once: true});
@@ -521,12 +531,7 @@
     more.type = 'button';
     more.setAttribute('aria-label', 'Подробнее о проекте ' + p.name);
     more.append(node('i', null, 'ar'));
-    more.addEventListener('focus', () => { if (more.matches(':focus-visible')) openPanel(i); });
-    more.addEventListener('click', (event) => {
-      // на тач-экране первое касание раскрывает, второе открывает кейс
-      if (art.classList.contains('on') || event.detail === 0) openCase(i);
-      else openPanel(i);
-    });
+    more.addEventListener('click', () => openCase(i));
 
     const extra = node('div', null, 'panel-extra');
     extra.append(node('p', p.desc, 'panel-desc'), node('p', p.year + ' · ' + p.cap, 'panel-cap'));
@@ -540,27 +545,14 @@
       if (art.classList.contains('on')) openCase(i);
       else openPanel(i);
     });
-    art.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') openPanel(i); });
     grid.append(art);
     return art;
   });
   function openPanel(i) {
     panels.forEach((el, k) => el.classList.toggle('on', k === i));
   }
-  grid.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') openPanel(-1); });
-  // раздел проявляется один раз, когда показался на треть экрана
+  openPanel(0);
   const section = $('#projects');
-  if (!motion.matches && 'IntersectionObserver' in window) {
-    panels.forEach((el, i) => el.style.setProperty('--n', i));
-    section.classList.add('wait');
-    const seen = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      section.classList.add('in');
-      seen.disconnect();
-      setTimeout(() => section.classList.remove('wait', 'in'), 2400); // дальше раздел обычный
-    }, { rootMargin: '0px 0px -35% 0px' });
-    seen.observe(section);
-  }
   $('#case-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => {
     if (e.target !== dlg) return;
