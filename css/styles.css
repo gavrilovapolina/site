@@ -418,7 +418,8 @@ body::after, .loader::after {
   .panel.on { height: 480px; }
   .shot-b { mask-image: none; -webkit-mask-image: none; transition: none; }
   .shot-b.tophart-export { mask-image: linear-gradient(#000 80%, transparent); mask-composite: add; }
-  .panel::after { display: none; }
+  .panel::after { mix-blend-mode: normal; opacity: .32; }
+  .panel.on::after { opacity: .22; }
   .panel-name { transition: none; }
   .panel-extra, .panel.on .panel-extra { transition: none; }
   .panel-info { padding: 40px 0 var(--gap); }

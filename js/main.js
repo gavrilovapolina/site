@@ -65,7 +65,7 @@
   function fitName() {
     const gutter = parseInt(getComputedStyle(root).getPropertyValue('--gutter'), 10);
     const width = hero.clientWidth - gutter * 2;
-    const nameWidth = width * 5 / 6;
+    const nameWidth = matchMedia('(max-width: 760px)').matches ? width : width * 5 / 6;
     const { lb, rb } = bearings(NAME[0], NAME[NAME.length - 1]);
     let size = 96;
     for (let i = 0; i < 3; i++) {
