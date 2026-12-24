@@ -113,7 +113,8 @@
     // t: 0 — шторка у низа экрана, 1 — конец страницы. Первая треть — подъём шторки, ещё две — «стоим» на контактах
     const cb = curtain.getBoundingClientRect().bottom;
     const gap = curtain.nextElementSibling.offsetHeight;
-    const t = gap > 0 ? Math.max(0, Math.min(1, (innerHeight - cb) / gap)) : 1;
+    const travel = gap > 0 ? gap : contacts.offsetHeight;
+    const t = Math.max(0, Math.min(1, (innerHeight - cb) / Math.max(travel, 1)));
     const seen = Math.max(0, Math.min(1, 1 - cb / innerHeight));
     contacts.style.setProperty('--c-tilt', (t * 3 + pointer).toFixed(3));
     contacts.dataset.step = t < 0.34 ? 0 : t < 0.67 ? 1 : 2;
@@ -371,7 +372,6 @@
     // меню развёрнуто, пока идёт баннер; сворачивается, когда экран «Обо мне» заходит наполовину
     const top = about.getBoundingClientRect().top > innerHeight / 2;
     header.classList.toggle('at-top', top);
-    header.classList.toggle('at-contacts', curtain.getBoundingClientRect().bottom < innerHeight - 8);
     brand.classList.toggle('gone', !top);
     const expanded = top && innerWidth >= 1200;
     $('#nav').inert = !(expanded || header.classList.contains('open'));
