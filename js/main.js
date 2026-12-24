@@ -48,7 +48,7 @@
   front.addEventListener('load', scheduleUpdate);
   turn.addEventListener('load', scheduleUpdate);
 
-  /* ---------- Имя: две трети доступной ширины с поправкой на поля букв ---------- */
+  /* ---------- Имя: пять шестых доступной ширины с поправкой на поля букв ---------- */
   const NAME = 'ПОЛИНА ГАВРИЛОВА';
   const ctx = document.createElement('canvas').getContext('2d');
   const nameSpan = $('.hero h1 span');
@@ -65,7 +65,7 @@
   function fitName() {
     const gutter = parseInt(getComputedStyle(root).getPropertyValue('--gutter'), 10);
     const width = hero.clientWidth - gutter * 2;
-    const nameWidth = Math.min(width, Math.max(width / 1.5, 235));
+    const nameWidth = width * 5 / 6;
     const { lb, rb } = bearings(NAME[0], NAME[NAME.length - 1]);
     let size = 96;
     for (let i = 0; i < 3; i++) {
@@ -116,7 +116,8 @@
     const t = gap > 0 ? Math.max(0, Math.min(1, (innerHeight - cb) / gap)) : 1;
     const seen = Math.max(0, Math.min(1, 1 - cb / innerHeight));
     contacts.style.setProperty('--c-tilt', (t * 3 + pointer).toFixed(3));
-    contacts.dataset.step = t < 0.34 ? 0 : t < 0.67 ? 1 : 2;    if (seen > 0.45) contactReveal.forEach(el => el.classList.add('in'));
+    contacts.dataset.step = t < 0.34 ? 0 : t < 0.67 ? 1 : 2;
+    if (seen > 0.45) contactReveal.forEach(el => el.classList.add('in'));
   }
   addEventListener('scroll', updateContactsTilt, { passive: true });
   addEventListener('resize', () => { fitHandle(); updateContactsTilt(); });
@@ -370,6 +371,7 @@
     // меню развёрнуто, пока идёт баннер; сворачивается, когда экран «Обо мне» заходит наполовину
     const top = about.getBoundingClientRect().top > innerHeight / 2;
     header.classList.toggle('at-top', top);
+    header.classList.toggle('at-contacts', curtain.getBoundingClientRect().bottom < innerHeight - 8);
     brand.classList.toggle('gone', !top);
     const expanded = top && innerWidth >= 1200;
     $('#nav').inert = !(expanded || header.classList.contains('open'));
@@ -384,6 +386,7 @@
     header.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuLabel.textContent = open ? 'Закрыть' : 'Меню';
+    menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Меню');
     updateTop();
     if (open) requestAnimationFrame(() => {
       if (header.classList.contains('open')) $('#nav a').focus({preventScroll:true});
